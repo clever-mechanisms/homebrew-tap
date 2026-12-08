@@ -1,0 +1,52 @@
+name: Bump Gita Cask
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check latest Gita release and update cask
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          RELEASE_JSON=$(curl -fsSL "https://api.github.com/repos/clever-mechanisms/gita/releases/latest")
+          TAG=$(echo "$RELEASE_JSON" | jq -r '.tag_name')
+          VERSION="${TAG#v}"
+          CURRENT=$(sed -n 's/^  version "\(.*\)"/\1/p' Casks/gita.rb)
+
+          echo "Current cask version: $CURRENT"
+          echo "Latest GitHub release: $VERSION"
+
+          if [ "$VERSION" = "$CURRENT" ]; then
+            echo "Already up to date."
+            exit 0
+          fi
+
+          ZIP_URL="https://github.com/clever-mechanisms/gita/releases/download/${TAG}/Gita-${VERSION}-macos.zip"
+          SHA_URL="${ZIP_URL}.sha256"
+
+          SHA256=$(curl -fsSL "$SHA_URL" | awk '{print $1}' | tr -d '[:space:]')
+          if [ "${#SHA256}" -ne 64 ]; then
+            echo "Fallback: computing SHA256 directly from zip"
+            curl -fsSL -o /tmp/gita.zip "$ZIP_URL"
+            SHA256=$(sha256sum /tmp/gita.zip | awk '{print $1}')
+          fi
+
+          sed -i "s/^  version \".*\"/  version \"${VERSION}\"/" Casks/gita.rb
+          sed -i "s/^  sha256 \".*\"/  sha256 \"${SHA256}\"/" Casks/gita.rb
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/gita.rb
+          git commit -m "gita: bump to ${VERSION}"
+          git push origin main
