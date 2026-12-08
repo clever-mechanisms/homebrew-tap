@@ -6,7 +6,7 @@ cask "gita" do
       verified: "github.com/clever-mechanisms/gita/"
   name "Gita"
   name "Gitā"
-  desc "Native macOS Git client with worktrees, GitHub PRs, Vercel deploys and agent tracking"
+  desc "Native Git client with worktrees, GitHub PRs, Vercel and agent tracking"
   homepage "https://getgita.app/"
 
   livecheck do
@@ -15,7 +15,7 @@ cask "gita" do
   end
 
   auto_updates true
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Gita.app"
 
