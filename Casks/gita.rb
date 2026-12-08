@@ -2,8 +2,7 @@ cask "gita" do
   version "0.3.1"
   sha256 "4496ccb1f8a6b149e3be182b1c5d668ee7debc43383f190a1c468ff3d5da6873"
 
-  url "https://github.com/clever-mechanisms/gita/releases/download/v#{version}/Gita-#{version}-macos.zip",
-      verified: "github.com/clever-mechanisms/gita/"
+  url "https://github.com/clever-mechanisms/gita/releases/download/v#{version}/Gita-#{version}-macos.zip"
   name "Gita"
   name "Gitā"
   desc "Native Git client with worktrees, GitHub PRs, Vercel and agent tracking"
