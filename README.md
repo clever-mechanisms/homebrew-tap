@@ -1,8 +1,30 @@
 # Clever Mechanisms Homebrew Tap
 
-Official Homebrew Cask tap for native macOS apps from [Clever Mechanisms](https://clevermechanisms.dev).
+Official Homebrew Cask tap for macOS apps from [Clever Mechanisms](https://clevermechanisms.dev).
 
 ## Install
+
+### Framelo
+
+Open-source screen recorder and editor for macOS with auto-zoom, smooth cursor physics, local Whisper captions, device frames, and color grades.
+
+```bash
+brew install --cask clever-mechanisms/tap/framelo
+```
+
+To upgrade later (Framelo also supports in-app auto-updates):
+
+```bash
+brew upgrade --cask clever-mechanisms/tap/framelo
+```
+
+To uninstall:
+
+```bash
+brew uninstall --cask clever-mechanisms/tap/framelo
+```
+
+More info: [getframelo.app](https://getframelo.app) | [clever-mechanisms/framelo](https://github.com/clever-mechanisms/framelo)
 
 ### Gita (gitā)
 
